@@ -129,16 +129,16 @@ Fabricated but realistic files are placed in `/home/sysadmin/`:
 | `tnsnames.ora` | Oracle database connection settings |
 | `docker-compose.yml` | Container deployment configuration |
 | `firewall-rule.sh` | A firewall administration script |
-| `bash_history` | Previous administrator commands |
+| `.bash_history` | Previous administrator commands |
 | `todo.txt` | Personal administration notes |
 
 Watching which of these files an attacker opens shows what they are looking for. All contents are fake and must stay fake.
 
-> Six of these honeyfiles (`bash_history`, `docker-compose.yml`, `firewall-rule.sh`, `password.txt`, `tnsnames.ora`, `todo.txt`) are not yet registered in `fs.pickle`, so the emulated shell reports them as missing until the filesystem metadata is updated. See [Filesystem customization](#-filesystem-customization).
+All of these files are registered in `fs.pickle` with `sysadmin` ownership, real sizes and realistic permissions (`600` for `.bash_history`, `env` and `password.txt`). If you add or rename a HoneyFS file, run `python3 fix_fs_pickle.py`; see [Filesystem customization](#-filesystem-customization).
 
 ### User persona simulation
 
-`cowrie_data/etc/userdb.txt` defines which login attempts succeed. It covers system-style accounts (`root`, `sysadmin`, `oracle`, `mysql`) and personal accounts (`yousef`, `abdallah`, `mohammad`, `raad`), so the server looks like a shared team machine. Keep the passwords in this file out of screenshots and public reports.
+`cowrie_data/etc/userdb.txt` defines which login attempts succeed. It covers system-style accounts (`root`, `sysadmin`, `oracle`, `mysql`) and personal accounts (`yousef`, `abdallah`, `mohammad`, `raad`), so the server looks like a shared team machine. Every account also appears in the decoy `/etc/passwd`, `/etc/shadow` (fake hashes) and `/etc/group`, has its own home directory (`/var/lib/mysql` for `mysql`), and `sysadmin` is a member of `sudo` and `adm`. Keep the passwords in this file out of screenshots and public reports.
 
 ## 📊 Dashboard
 
@@ -192,6 +192,7 @@ The supplied documentation mentions Elastic 8.x in one section, but Compose actu
 ├── bin/                       # Additional Cowrie utilities
 ├── sync_honeyfs.py             # Add HoneyFS entries to a pickle
 ├── edit_fs.py                  # Virtual-filesystem editing utility
+├── fix_fs_pickle.py            # Repairs fs.pickle to match HoneyFS
 ├── docs/                      # Cowrie documentation and project review assets
 ├── requirements.txt
 ├── pyproject.toml
@@ -314,7 +315,8 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for the errors found during testi
 
 Cowrie combines **virtual metadata** in `fs.pickle` with **file contents** in `cowrie_data/honeyfs/`. A file generally needs a matching virtual-filesystem entry to be readable in the emulated shell; placing content in HoneyFS alone is insufficient.
 
-- `sync_honeyfs.py` adds missing entries with appropriate file-type mode bits. It currently uses absolute developer-machine paths, does not refresh existing file sizes, and does not remove stale entries.
+- **`fix_fs_pickle.py` (recommended):** registers every HoneyFS file that is missing from `fs.pickle`, creates home directories for all accounts, sets owners, real file sizes, correct file-type bits and realistic permissions, and removes leftover test entries. It writes `fs.pickle.bak` first and is safe to run repeatedly; `python3 fix_fs_pickle.py --check` reports problems without changing anything. Keep its `USERS` table in sync with `honeyfs/etc/passwd` when you add accounts.
+- `sync_honeyfs.py` adds missing entries with appropriate file-type mode bits, but uses absolute developer-machine paths, does not refresh existing file sizes, and does not remove stale entries.
 - `edit_fs.py` edits serialized entries, but newly added entries omit file-type mode bits. Backing HoneyFS content also takes precedence over embedded content for matching files.
 - The checked-in `filesystem` option is under `[honeypot]`, while the local engine reads `[shell].filesystem`; verify this setting against the pinned runtime instead of relying on resource-file mounts to mask the mismatch.
 

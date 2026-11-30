@@ -41,13 +41,15 @@ All Docker, Filebeat, Logstash, Cowrie configuration and filesystem files are by
 
 | Problem | Effect | Fix |
 |---|---|---|
-| `password.txt`, `todo.txt`, `docker-compose.yml`, `bash_history`, `firewall-rule.sh`, `tnsnames.ora`, `/proc/net/arp` are on disk but not in `fs.pickle` | `cat` returns "No such file or directory" | Register them in `fs.pickle`, or make HoneyFS paths match the pickle (`password`, `notes/todo.txt`, `deployment/docker-compose.yml`) |
-| HoneyFS `/etc/passwd` and `/etc/shadow` are Cowrie's defaults (last user `phil`) | Logged in as `sysadmin`, but `sysadmin` is not in `/etc/passwd`: easy to detect as fake | Add `sysadmin`, `oracle`, `mysql` and team accounts to both files |
-| `/home` only has `abdallah`, `oracle`, `root`, `sysadmin` | Logging in as `yousef`, `mohammad`, `raad` or `mysql` gives a home directory that does not exist | Add home directories in `fs.pickle` |
-| Files in `/home/sysadmin` are owned by `root` | Unrealistic for a user's home | Set uid/gid to the sysadmin user in `fs.pickle` |
+| ✅ Fixed: `password.txt`, `todo.txt`, `docker-compose.yml`, `bash_history`, `firewall-rule.sh`, `tnsnames.ora`, `/proc/net/arp` are on disk but not in `fs.pickle` | `cat` returns "No such file or directory" | Register them in `fs.pickle`, or make HoneyFS paths match the pickle (`password`, `notes/todo.txt`, `deployment/docker-compose.yml`) |
+| ✅ Fixed: HoneyFS `/etc/passwd` and `/etc/shadow` are Cowrie's defaults (last user `phil`) | Logged in as `sysadmin`, but `sysadmin` is not in `/etc/passwd`: easy to detect as fake | Add `sysadmin`, `oracle`, `mysql` and team accounts to both files |
+| ✅ Fixed: `/home` only had `abdallah`, `oracle`, `root`, `sysadmin` | Logging in as `yousef`, `mohammad`, `raad` or `mysql` gives a home directory that does not exist | Add home directories in `fs.pickle` |
+| ✅ Fixed: files in `/home/sysadmin` were owned by `root` | Unrealistic for a user's home | Set uid/gid to the sysadmin user in `fs.pickle` |
 | Filebeat overwrites Cowrie's `input` field; Logstash checks `[type]` but Filebeat sends `[fields][log_type]` | Command text is lost and the date filter never runs | Put Cowrie JSON under `json.target: cowrie` or rename; change condition to `[fields][log_type] == "cowrie"` |
 | `kibana-setup` prints "created successfully" even when the request fails | False success | Add `--fail` to curl and check the exit code |
 | Ports 2222, 9200, 5601, 5044, 9600 open on all interfaces; Elasticsearch security off | Anyone reaching the host can read or delete data | Bind to `127.0.0.1` and enable security before going online |
+
+The four rows marked ✅ were fixed by `fix_fs_pickle.py` and the updated `honeyfs/etc/passwd`, `shadow` and `group`, and verified over SSH in a live Cowrie container.
 
 ## Repository hygiene
 

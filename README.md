@@ -361,12 +361,13 @@ These are planned improvements, not claims of currently implemented functionalit
 
 **Supervisors:** Dr. Ra'Fat A. AL-Msie'DeeN and Dr. Moaath Hajaya
 
+Names are reproduced from the supplied graduation-project documentation.
+
 ## 🛠️ Maintainer
 
 This project is led and actively maintained by [Yousef Al-Ghoul](https://github.com/speedw124).
 For questions, issues, or contributions, please open a GitHub issue or contact him at y.a.alghool@gmail.com.
 
-Names are reproduced from the supplied graduation-project documentation.
 
 **Upstream projects**
 

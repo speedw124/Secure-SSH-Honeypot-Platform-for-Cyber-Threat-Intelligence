@@ -1,0 +1,24 @@
+# Python virtual environments: rebuild with setup_env.sh, never commit
+cowrie-env/
+venv/
+.venv/
+env/
+
+# Python build and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+_trial_temp/
+
+# Runtime data: may contain attacker IPs, captured passwords and malware
+cowrie_data/log/*
+!cowrie_data/log/.gitkeep
+cowrie_data/downloads/*
+!cowrie_data/downloads/.gitkeep
+cowrie_data/var/
+logssss
+
+# Local secrets (the honeyfs decoy files are fake and stay tracked)
+.env

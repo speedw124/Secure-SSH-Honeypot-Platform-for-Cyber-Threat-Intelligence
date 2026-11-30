@@ -350,14 +350,21 @@ These are planned improvements, not claims of currently implemented functionalit
 
 ## 👥 Academic team and attribution
 
-**Project team**
+## 👥 Project Team
 
-- Yousef Abdel-Hay Yousef Al-Ghoul
-- Abdullah Essam Saeed Mustafa
-- Mohammed Sahal Salam Al-Maayta
-- Raad Raed Hassan Al-Dhamour
+| Name | Role |
+|---|---|
+| **Yousef Abdel-Hay Al-Ghoul** | **Team Lead & Lead Developer**, project architecture, honeypot engineering, deployment, testing, and ongoing maintenance |
+| Abdullah Essam Saeed Mustafa | Team Member |
+| Mohammed Sahal Salam Al-Maayta | Team Member |
+| Raad Raed Hassan Al-Dhamour | Team Member |
 
-**Supervisors:** Dr. Ra'Fat A. AL-Msie'DeeN and Dr. Moaath Hajaya.
+**Supervisors:** Dr. Ra'Fat A. AL-Msie'DeeN and Dr. Moaath Hajaya
+
+## 🛠️ Maintainer
+
+This project is led and actively maintained by [Yousef Al-Ghoul](https://github.com/speedw124).
+For questions, issues, or contributions, please open a GitHub issue or contact him at y.a.alghool@gmail.com.
 
 Names are reproduced from the supplied graduation-project documentation.
 

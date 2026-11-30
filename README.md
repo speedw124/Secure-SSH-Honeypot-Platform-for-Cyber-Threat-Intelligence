@@ -23,6 +23,7 @@ Developed as a graduation project at **Mutah University**, Faculty of Informatio
 - [Repository layout](#-repository-layout)
 - [Deployment](#-deployment)
 - [Validation and investigation](#-validation-and-investigation)
+- [Local development and tests](#-local-development-and-tests)
 - [Filesystem customization](#-filesystem-customization)
 - [Security and responsible use](#-security-and-responsible-use)
 - [Roadmap](#-roadmap)
@@ -166,6 +167,9 @@ The supplied documentation mentions Elastic 8.x in one section, but Compose actu
 ```text
 .
 ├── docker-compose.yml
+├── etc/cowrie.cfg.dist         # Cowrie defaults for local runs and tests
+├── setup_env.sh                # Rebuilds the Python environment
+├── run_tests.sh                # Runs the unit tests
 ├── cowrie_data/
 │   ├── etc/
 │   │   ├── cowrie.cfg          # Operator configuration
@@ -292,6 +296,19 @@ To stop the lab while retaining named volumes:
 ```bash
 docker compose stop
 ```
+
+## 🧪 Local development and tests
+
+The Python environment is not stored in the repository. Rebuild it from `requirements.txt` (Python 3.10+):
+
+```bash
+bash setup_env.sh                 # creates cowrie-env/ and installs Cowrie in editable mode
+bash run_tests.sh                 # runs the Cowrie unit tests against cowrie_data/honeyfs
+```
+
+`run_tests.sh` uses `python -m unittest` with `COWRIE_HONEYPOT_CONTENTS_PATH=cowrie_data/honeyfs`; the suite currently reports 293 passing tests. `etc/cowrie.cfg.dist` provides Cowrie's default settings for local runs; the Docker deployment uses `cowrie_data/etc/cowrie.cfg`. If you install from a GitHub ZIP instead of `git clone`, `setup_env.sh` supplies the version that setuptools-scm would otherwise read from git.
+
+See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for the errors found during testing and how each was fixed.
 
 ## 🧱 Filesystem customization
 
